@@ -1,0 +1,17 @@
+kafka:
+  bootstrap_servers: "kafka:29092"
+  topic_vital_signs: "uci-vital-signs"
+
+minio:
+  endpoint: "http://minio:9000"
+  access_key: "uci_admin"
+  secret_key: "uci_secure_password_2026"
+  aws_region: "us-east-1"
+
+storage:
+  bronze_bucket: "uci-bronze"
+  silver_bucket: "uci-silver"
+  gold_bucket: "uci-gold"
+  bronze_path: "s3a://uci-bronze/vital_signs/"
+  silver_path: "s3a://uci-silver/vital_signs_cleaned/"
+  gold_path: "s3a://uci-gold/kpi_pacientes_minuto/"

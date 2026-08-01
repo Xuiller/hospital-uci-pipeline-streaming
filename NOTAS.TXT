@@ -1,0 +1,9 @@
+cd /mnt/c/CERTIFICACIONES/HOSPITAL-UCI-PIPELINE-STREAMING/
+
+docker compose exec spark-master python3 /opt/spark-apps/src/producers/uci_producer.py --pacientes 15 --intervalo 1.0
+
+docker compose exec spark-master python3 -m src.consumers.bronze_stream
+
+docker compose exec spark-master python3 -m src.consumers.silver_stream
+
+docker compose exec spark-master python3 -m src.consumers.gold_stream
